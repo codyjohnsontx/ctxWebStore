@@ -1,0 +1,86 @@
+openapi: 3.0.3
+info:
+  title: CTX Commerce API
+  version: 0.1.0
+servers:
+  - url: http://localhost:9000
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: Service healthy
+  /internal/products:
+    get:
+      summary: List products
+      parameters:
+        - in: query
+          name: brand
+          schema: { type: string }
+        - in: query
+          name: make
+          schema: { type: string }
+        - in: query
+          name: model
+          schema: { type: string }
+        - in: query
+          name: year
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Product list
+  /internal/products/{slug}:
+    get:
+      summary: Get product by slug
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Product details
+        '404':
+          description: Not found
+  /internal/search:
+    get:
+      summary: Product search
+      parameters:
+        - in: query
+          name: q
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Search results
+  /internal/pickup-slots:
+    get:
+      summary: List pickup slots
+      responses:
+        '200':
+          description: Pickup slots
+  /internal/checkout/session:
+    post:
+      summary: Create Stripe checkout session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Checkout session
+  /webhooks/stripe:
+    post:
+      summary: Stripe webhook endpoint
+      responses:
+        '200':
+          description: Event accepted
+  /webhooks/easypost:
+    post:
+      summary: EasyPost tracking webhook endpoint
+      responses:
+        '200':
+          description: Event accepted
